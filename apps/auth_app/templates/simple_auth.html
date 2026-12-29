@@ -1,0 +1,51 @@
+<script>
+    // ПОРТТУ 300 ГӨ ӨЗГӨРТТҮК
+    const HOST = window.location.hostname;
+    const API = `http://${HOST}:8000/auth`;
+    const STREAMLIT = `http://${HOST}:300`; 
+    
+    async function signIn() {
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        if (!username || !password) {
+            showMessage('Пожалуйста, заполните все поля', 'error');
+            return;
+        }
+        
+        try {
+            const response = await fetch(`${API}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                localStorage.setItem('law_token', data.access_token);
+                showMessage('Вход успешен! Перенаправление...', 'success');
+                setTimeout(() => {
+                    // БУЛ ЖЕРДЕ 300-ПОРТКО БАГЫТТАЙТ
+                    window.location.href = `${STREAMLIT}/?token=${encodeURIComponent(data.access_token)}`;
+                }, 2000);
+            } else {
+                showMessage(data.detail || 'Ошибка входа', 'error');
+            }
+        } catch (error) {
+            showMessage('Ошибка подключения к серверу (Порт 8000)', 'error');
+        }
+    }
+
+    // Автоматтык кирүүнү текшерүү
+    window.addEventListener('load', () => {
+        const token = localStorage.getItem('law_token');
+        if (token) {
+            fetch(`${API}/current-role`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            }).then(r => {
+                if (r.ok) window.location.href = `${STREAMLIT}/?token=${encodeURIComponent(token)}`;
+            }).catch(() => localStorage.removeItem('law_token'));
+        }
+    });
+</script>

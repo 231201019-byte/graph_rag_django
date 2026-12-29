@@ -1,0 +1,32 @@
+# Virtual environments
+venv/
+.venv/
+.venv_linux/
+
+# Secrets
+.env
+.env.local
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Local data
+data/neo4j/
+db.sqlite3
+apps/chat_app/services/uploads/
+apps/chat_app/services/milvus_archive_gpt.db
+
+# Temporary clone of another repository
+__tmp_graph_rag_repo/
+
+# OS / editor junk
+.DS_Store
+*:Zone.Identifier
+*.save
+*.backup

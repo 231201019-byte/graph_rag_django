@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Башкы бет</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0d1b2a;
+      color: #fff;
+    }
+    .card {
+      width: min(560px, 92vw);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.35);
+    }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0 0 6px 0; font-size: 22px; }
+    p { margin: 0 0 18px 0; opacity: 0.85; }
+    a.btn {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7b4fd4, #9c6fe4);
+    }
+    form button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="row">
+      <div>
+        <h1>Салам, {{ user.username }}!</h1>
+        <p>Сиз ийгиликтүү кирдиңиз.</p>
+      </div>
+      <form method="post" action="{% url 'session_logout' %}">
+        {% csrf_token %}
+        <button type="submit">Чыгуу</button>
+      </form>
+    </div>
+    <a class="btn" href="http://localhost:3000" target="_blank" rel="noopener noreferrer">Чатты баштоо</a>
+  </div>
+</body>
+</html>
+
